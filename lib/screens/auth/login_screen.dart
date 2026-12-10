@@ -8,39 +8,18 @@ import '../home_shell.dart';
 import 'forgot_password_screen.dart';
 import 'register_screen.dart';
 
-/// Shared yellow logo panel ("Panel identitas E-Claim").
+/// Login banner: the full-width E-Claim logo image.
 class LogoPanel extends StatelessWidget {
   const LogoPanel({super.key});
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
-    decoration: BoxDecoration(
-      color: AppColors.primary,
-      borderRadius: BorderRadius.circular(22),
-    ),
-    child: Column(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(10),
-          child: Image.asset(
-            'assets/images/logo_eclaim.png',
-            width: 242,
-            height: 91,
-            fit: BoxFit.contain,
-          ),
-        ),
-        const SizedBox(height: 10),
-        const Text(
-          'ASURANSI KENDARAAN  /  CLAIMANT',
-          style: TextStyle(
-            fontSize: 10,
-            fontWeight: FontWeight.w700,
-            letterSpacing: 1.1,
-          ),
-        ),
-      ],
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(22),
+    child: Image.asset(
+      'assets/images/logo_eclaim.png',
+      width: double.infinity,
+      fit: BoxFit.fitWidth,
+      semanticLabel: 'E-Claim',
     ),
   );
 }
