@@ -77,6 +77,7 @@ void main() {
         final claims = container.read(claimsProvider);
         expect(claims.length, before + 1);
         expect(claims.first.number, number);
+        expect(number, matches(RegExp(r'^CLM-\d{4}-\d{4}$')));
         expect(claims.first.status, ClaimStatus.inProgress);
         expect(claims.first.currentStage, ClaimStage.report);
       },

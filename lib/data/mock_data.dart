@@ -78,7 +78,7 @@ List<Claim> seedClaims() {
 
   return [
     Claim(
-      number: 'CLM202612080001',
+      number: 'CLM-2026-1201',
       vehicle: avanza,
       incidentAt: DateTime(2026, 12, 8, 14, 30),
       address: 'Jl. Sudirman No. 123, Jakarta',
@@ -98,7 +98,7 @@ List<Claim> seedClaims() {
       ],
     ),
     Claim(
-      number: 'CLM202612050002',
+      number: 'CLM-2026-1202',
       vehicle: avanza,
       incidentAt: DateTime(2026, 12, 5, 9, 15),
       address: 'Jl. MH Thamrin No. 10, Jakarta',
@@ -120,7 +120,7 @@ List<Claim> seedClaims() {
       ],
     ),
     Claim(
-      number: 'CLM202611180003',
+      number: 'CLM-2026-1103',
       vehicle: avanza,
       incidentAt: DateTime(2026, 11, 18, 19, 0),
       address: 'Jl. Gatot Subroto No. 5, Jakarta',
@@ -139,7 +139,7 @@ List<Claim> seedClaims() {
       ],
     ),
     Claim(
-      number: 'CLM202610040004',
+      number: 'CLM-2026-1004',
       vehicle: avanza,
       incidentAt: DateTime(2026, 10, 4, 8, 0),
       address: 'Jl. Pahlawan Seribu, Tangerang Selatan',
@@ -162,7 +162,7 @@ List<Claim> seedClaims() {
       ],
     ),
     Claim(
-      number: 'CLM202609090005',
+      number: 'CLM-2026-0905',
       vehicle: avanza,
       incidentAt: DateTime(2026, 9, 9, 22, 0),
       address: 'Jl. Raya Bogor KM 20, Jakarta Timur',

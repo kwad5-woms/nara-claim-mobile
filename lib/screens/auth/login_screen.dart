@@ -1,5 +1,7 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../state/session.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../home_shell.dart';
@@ -43,23 +45,31 @@ class LogoPanel extends StatelessWidget {
   );
 }
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _LoginScreenState();
+  ConsumerState<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
+class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _id = TextEditingController();
   bool _obscure = true;
   bool _remember = true;
 
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     // Prototype: any valid input logs in with the mock account.
+    ref.read(loginIdProvider.notifier).set(_id.text.trim());
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (_) => const HomeShell()));
+  }
+
+  @override
+  void dispose() {
+    _id.dispose();
+    super.dispose();
   }
 
   @override
@@ -82,6 +92,7 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 21),
               const FieldLabel('Nomor HP atau email'),
               TextFormField(
+                controller: _id,
                 keyboardType: TextInputType.emailAddress,
                 decoration: const InputDecoration(
                   hintText: 'Masukkan nomor HP atau email',

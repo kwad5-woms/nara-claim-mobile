@@ -82,10 +82,9 @@ class ClaimsNotifier extends Notifier<List<Claim>> {
     return number;
   }
 
-  String _nextNumber(DateTime now) {
-    final date = '${now.year}${_two(now.month)}${_two(now.day)}';
-    return 'CLM$date${(state.length + 1).toString().padLeft(4, '0')}';
-  }
+  /// `CLM-<year>-<month><claim id>`, e.g. CLM-2026-1205.
+  String _nextNumber(DateTime now) =>
+      'CLM-${now.year}-${_two(now.month)}${_two(state.length + 1)}';
 
   static String _two(int n) => n.toString().padLeft(2, '0');
 }

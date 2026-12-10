@@ -73,6 +73,8 @@ void main() {
     await tester.pumpAndSettle();
 
     await tapText(tester, 'Profil');
+    expect(find.text('AKUN E-CLAIM'), findsOneWidget);
+    expect(find.text('aditya@email.com'), findsOneWidget);
     expect(find.text('Aditya Pratama'), findsOneWidget);
 
     // New claim: empty form shows validation errors.

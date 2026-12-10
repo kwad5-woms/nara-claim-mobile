@@ -1,15 +1,18 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/mock_data.dart';
+import '../state/session.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'auth/login_screen.dart';
 
-class ProfilScreen extends StatelessWidget {
+class ProfilScreen extends ConsumerWidget {
   const ProfilScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final loginId = ref.watch(loginIdProvider);
     final vehicle = vehicles.first;
     void comingSoon() =>
         showSnack(context, 'Fitur ini belum tersedia di prototype.');
@@ -66,7 +69,7 @@ class ProfilScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Overline(
-                            'Akun claimant',
+                            'Akun E-Claim',
                             color: AppColors.darkAccent,
                           ),
                           const SizedBox(height: 3),
@@ -79,7 +82,7 @@ class ProfilScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            currentUser.email,
+                            loginId,
                             style: const TextStyle(
                               fontSize: 13,
                               color: AppColors.darkText,
