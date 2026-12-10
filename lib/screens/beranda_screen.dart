@@ -23,25 +23,16 @@ class BerandaScreen extends ConsumerWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(7),
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: const Icon(Icons.shield_outlined, size: 20),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(11),
+              child: Image.asset(
+                'assets/images/logo_eclaim.png',
+                height: 42,
+                semanticLabel: 'E-Claim',
               ),
-              const SizedBox(width: 12),
-              const Expanded(
-                child: Text(
-                  'E-Claim',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-                ),
-              ),
-              const Overline('Claimant', color: AppColors.accent),
-            ],
+            ),
           ),
         ),
         Expanded(
