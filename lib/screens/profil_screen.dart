@@ -4,9 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../state/account.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
+import '../widgets/vehicle_picker.dart';
 import 'auth/login_screen.dart';
 import 'profile/informasi_pribadi_screen.dart';
-import 'profile/vehicle_detail_screen.dart';
 
 class ProfilScreen extends ConsumerWidget {
   const ProfilScreen({super.key});
@@ -14,7 +14,7 @@ class ProfilScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(profileProvider);
-    final vehicle = ref.watch(vehiclesProvider).first;
+    final vehicle = ref.watch(selectedVehicleProvider);
     void comingSoon() =>
         showSnack(context, 'Fitur ini belum tersedia di prototype.');
     void open(Widget screen) =>
@@ -98,51 +98,20 @@ class ProfilScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              AppCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Overline('Kendaraan terdaftar'),
-                    const SizedBox(height: 8),
-                    InkWell(
-                      onTap: () => open(VehicleDetailScreen(id: vehicle.id)),
-                      child: Row(
-                        children: [
-                          const _IconBox(
-                            Icons.directions_car_outlined,
-                            filled: true,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  vehicle.name,
-                                  style: const TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Text(
-                                  '${vehicle.plate}  ·  Polis ${vehicle.policyLabel}',
-                                  style: const TextStyle(
-                                    fontSize: 12,
-                                    color: AppColors.textMuted,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const Icon(
-                            Icons.chevron_right,
-                            color: AppColors.textMuted,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+              VehicleSelectCard(
+                vehicle: vehicle,
+                onTap: () async {
+                  final picked = await showVehiclePicker(
+                    context,
+                    vehicles: ref.read(vehiclesProvider),
+                    selectedId: vehicle.id,
+                  );
+                  if (picked != null) {
+                    ref
+                        .read(selectedVehicleIdProvider.notifier)
+                        .select(picked.id);
+                  }
+                },
               ),
               const SizedBox(height: 16),
               AppCard(
@@ -182,15 +151,14 @@ class ProfilScreen extends ConsumerWidget {
 }
 
 class _IconBox extends StatelessWidget {
-  const _IconBox(this.icon, {this.filled = false});
+  const _IconBox(this.icon);
   final IconData icon;
-  final bool filled;
 
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(8),
     decoration: BoxDecoration(
-      color: filled ? AppColors.soft : AppColors.background,
+      color: AppColors.background,
       borderRadius: BorderRadius.circular(10),
     ),
     child: Icon(icon, size: 20, color: AppColors.accent),

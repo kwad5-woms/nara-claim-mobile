@@ -24,7 +24,7 @@ class ClaimFormScreen extends ConsumerStatefulWidget {
 
 class _ClaimFormScreenState extends ConsumerState<ClaimFormScreen> {
   late final ClaimDraft _draft = widget.editing == null
-      ? ClaimDraft(vehicle: ref.read(vehiclesProvider).first)
+      ? ClaimDraft(vehicle: ref.read(selectedVehicleProvider))
       : ClaimDraft.fromClaim(widget.editing!);
   final _scroll = ScrollController();
   int _step = 0;
