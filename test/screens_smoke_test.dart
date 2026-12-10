@@ -42,14 +42,14 @@ void main() {
     await tester.enterText(find.byType(TextFormField).at(1), 'rahasia123');
     await tapText(tester, 'Masuk');
 
-    // Beranda: 4 summary boxes (Figma copy + Revisi box from the meeting).
-    for (final label in ['Total Claim', 'Dalam Proses', 'Selesai', 'Revisi']) {
+    // Beranda: 4 summary boxes (meeting revision).
+    for (final label in ['Total Claim', 'In Progress', 'Close', 'Revise']) {
       expect(find.text(label), findsWidgets);
     }
 
     await tapText(tester, 'Riwayat');
     expect(find.text('Semua pengajuan'), findsOneWidget);
-    await tapText(tester, 'Revisi · 1');
+    await tapText(tester, 'Revise · 1');
     await tapText(tester, 'Lihat Detail');
     expect(find.text('Klaim perlu diperbaiki'), findsOneWidget);
 

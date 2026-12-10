@@ -52,7 +52,7 @@ class BerandaScreen extends ConsumerWidget {
               const SizedBox(height: 15),
               const Overline('Ringkasan klaim'),
               const SizedBox(height: 8),
-              // Meeting revision: 4 boxes — Total, Dalam Proses, Selesai, Revisi.
+              // Meeting revision: 4 boxes — Total, In Progress, Close, Revise.
               Row(
                 children: [
                   _SummaryTile(
