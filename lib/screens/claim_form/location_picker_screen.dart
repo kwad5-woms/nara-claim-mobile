@@ -1,6 +1,7 @@
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/app_theme.dart';
@@ -15,7 +16,8 @@ class PickedLocation {
 
 /// Map screen opened by "Gunakan Lokasi Kejadian": tap the map (or use the
 /// device GPS) to drop a pin, then confirm. The address is reverse-geocoded
-/// and can still be edited manually on the form.
+/// and can still be edited manually on the form. Tiles: OpenStreetMap (free,
+/// no API key; keep traffic light per the OSM tile usage policy).
 class LocationPickerScreen extends StatefulWidget {
   const LocationPickerScreen({super.key, this.initialLat, this.initialLng});
   final double? initialLat;
@@ -28,7 +30,7 @@ class LocationPickerScreen extends StatefulWidget {
 class _LocationPickerScreenState extends State<LocationPickerScreen> {
   static const _jakarta = LatLng(-6.2088, 106.8456);
 
-  GoogleMapController? _map;
+  final _map = MapController();
   LatLng? _pin;
   String? _address;
   bool _resolving = false;
@@ -45,7 +47,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
 
   @override
   void dispose() {
-    _map?.dispose();
+    _map.dispose();
     super.dispose();
   }
 
@@ -81,7 +83,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
         ),
       );
       final here = LatLng(pos.latitude, pos.longitude);
-      await _map?.animateCamera(CameraUpdate.newLatLngZoom(here, 17));
+      _map.move(here, 17);
       _setPin(here);
     } catch (_) {
       if (mounted) {
@@ -129,23 +131,40 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
           Expanded(
             child: Stack(
               children: [
-                GoogleMap(
-                  initialCameraPosition: CameraPosition(
-                    target: _pin ?? _jakarta,
-                    zoom: _pin == null ? 12 : 17,
+                FlutterMap(
+                  mapController: _map,
+                  options: MapOptions(
+                    initialCenter: _pin ?? _jakarta,
+                    initialZoom: _pin == null ? 12 : 17,
+                    onTap: (_, point) => _setPin(point),
                   ),
-                  onMapCreated: (c) => _map = c,
-                  onTap: _setPin,
-                  myLocationEnabled: true,
-                  myLocationButtonEnabled: false,
-                  zoomControlsEnabled: false,
-                  markers: {
+                  children: [
+                    TileLayer(
+                      urlTemplate:
+                          'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                      userAgentPackageName: 'com.nara.claim',
+                    ),
                     if (_pin != null)
-                      Marker(
-                        markerId: const MarkerId('incident'),
-                        position: _pin!,
+                      MarkerLayer(
+                        markers: [
+                          Marker(
+                            point: _pin!,
+                            width: 40,
+                            height: 40,
+                            alignment: Alignment.topCenter,
+                            child: const Icon(
+                              Icons.location_on,
+                              size: 40,
+                              color: AppColors.error,
+                            ),
+                          ),
+                        ],
                       ),
-                  },
+                    SimpleAttributionLayer.singleLink(
+                      text: '© OpenStreetMap contributors',
+                      alignment: Alignment.bottomLeft,
+                    ),
+                  ],
                 ),
                 Positioned(
                   right: 16,
