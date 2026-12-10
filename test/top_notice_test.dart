@@ -18,7 +18,7 @@ void main() {
             onPressed: () => showTopNotice(
               Overlay.of(context),
               title: 'Klaim berhasil dikirim',
-              message: 'CLM202612100006 · Ketuk untuk lihat progres',
+              message: 'CLM-2026-1206 · Ketuk untuk lihat progres',
               onTap: () => tapped++,
             ),
             child: const Text('kirim'),
