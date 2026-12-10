@@ -72,13 +72,13 @@ class ClaimsNotifier extends Notifier<List<Claim>> {
       workshop: draft.workshop!,
       documents: draft.documents,
       status: ClaimStatus.inProgress,
-      // A revised claim goes back to validation; a new one starts at report.
-      history: existing != null
-          ? [
-              ...existing.history.where((h) => h.stage == ClaimStage.report),
-              StageLog(ClaimStage.validation, now),
-            ]
-          : [StageLog(ClaimStage.report, now)],
+      // Submitting completes Claim Report and hands the claim to the
+      // Validator. A revised claim keeps its original report time.
+      history: [
+        ...?existing?.history.where((h) => h.stage == ClaimStage.report),
+        if (existing == null) StageLog(ClaimStage.report, now),
+        StageLog(ClaimStage.validation, now),
+      ],
     );
     state = [claim, ...state.where((c) => c.number != number)];
     return number;

@@ -63,25 +63,26 @@ void main() {
   });
 
   group('ClaimsNotifier', () {
-    test(
-      'submitting a new claim adds it on top as In Progress at Claim Report',
-      () {
-        final container = ProviderContainer();
-        addTearDown(container.dispose);
-        final before = container.read(claimsProvider).length;
+    test('submitting a new claim adds it on top as In Progress at Claim Validation', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final before = container.read(claimsProvider).length;
 
-        final number = container
-            .read(claimsProvider.notifier)
-            .submit(_completeDraft());
+      final number = container
+          .read(claimsProvider.notifier)
+          .submit(_completeDraft());
 
-        final claims = container.read(claimsProvider);
-        expect(claims.length, before + 1);
-        expect(claims.first.number, number);
-        expect(number, matches(RegExp(r'^CLM-\d{4}-\d{4}$')));
-        expect(claims.first.status, ClaimStatus.inProgress);
-        expect(claims.first.currentStage, ClaimStage.report);
-      },
-    );
+      final claims = container.read(claimsProvider);
+      expect(claims.length, before + 1);
+      expect(claims.first.number, number);
+      expect(number, matches(RegExp(r'^CLM-\d{4}-\d{4}$')));
+      expect(claims.first.status, ClaimStatus.inProgress);
+      expect(claims.first.currentStage, ClaimStage.validation);
+      expect(claims.first.history.map((h) => h.stage), [
+        ClaimStage.report,
+        ClaimStage.validation,
+      ]);
+    });
 
     test('re-submitting a Revise claim keeps its number and returns it to validation', () {
       final container = ProviderContainer();
