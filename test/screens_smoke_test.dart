@@ -47,8 +47,8 @@ void main() {
       expect(find.text(label), findsWidgets);
     }
 
-    await tapText(tester, 'Riwayat');
-    expect(find.text('Semua pengajuan'), findsOneWidget);
+    await tapText(tester, 'History');
+    expect(find.text('Claim History'), findsOneWidget);
     await tapText(tester, 'Revise · 1');
     await tapText(tester, 'Lihat Detail');
     expect(find.text('Klaim perlu diperbaiki'), findsOneWidget);

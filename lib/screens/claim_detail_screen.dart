@@ -14,40 +14,26 @@ void openClaimDetail(BuildContext context, String number) => Navigator.of(
   context,
 ).push(MaterialPageRoute(builder: (_) => ClaimDetailScreen(number: number)));
 
-/// "Status Claim" — shown right after submitting (with the wizard stepper)
-/// and when opening a claim from Beranda/Riwayat.
+/// "Status Claim" — claim detail and progress, opened from Beranda/History
+/// or from the notice shown after submitting.
 class ClaimDetailScreen extends ConsumerWidget {
-  const ClaimDetailScreen({
-    super.key,
-    required this.number,
-    this.justSubmitted = false,
-  });
+  const ClaimDetailScreen({super.key, required this.number});
   final String number;
-  final bool justSubmitted;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final claim = ref
         .watch(claimsProvider)
         .firstWhere((c) => c.number == number);
-    void backHome() => Navigator.of(context).popUntil((r) => r.isFirst);
-
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            TitleBar(
-              title: 'Status Claim',
-              onBack: justSubmitted ? backHome : null,
-            ),
+            const TitleBar(title: 'Status Claim'),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
                 children: [
-                  if (justSubmitted) ...[
-                    const ClaimStepper(current: 3),
-                    const SizedBox(height: 11),
-                  ],
                   _StatusBanner(claim: claim),
                   const SizedBox(height: 11),
                   _DetailCard(claim: claim),
@@ -60,14 +46,6 @@ class ClaimDetailScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            if (justSubmitted)
-              BottomActionBar(
-                child: PrimaryButton(
-                  label: 'Kembali ke Beranda',
-                  icon: Icons.home_outlined,
-                  onPressed: backHome,
-                ),
-              ),
           ],
         ),
       ),
@@ -491,7 +469,7 @@ class _Timeline extends StatelessWidget {
               ),
             ),
           ),
-          ?badge,
+          if (badge != null) Align(alignment: Alignment.topRight, child: badge),
         ],
       ),
     );

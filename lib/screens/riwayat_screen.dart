@@ -68,14 +68,13 @@ class _RiwayatScreenState extends ConsumerState<RiwayatScreen> {
 
     return Column(
       children: [
-        const TitleBar(title: 'Riwayat klaim', showBack: false),
+        const TitleBar(title: 'Claim History', showBack: false),
         Expanded(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
             children: [
               const PageHeading(
-                overline: 'Pusat klaim',
-                title: 'Semua pengajuan',
+                title: 'Total Claim',
                 subtitle: 'Lacak riwayat pengajuan dan status klaim Anda.',
               ),
               const SizedBox(height: 14),

@@ -6,7 +6,7 @@ import 'claim_form/claim_form_screen.dart';
 import 'profil_screen.dart';
 import 'riwayat_screen.dart';
 
-/// Main screen with the 4-destination bottom bar (Beranda, Buat Claim, Riwayat, Profil).
+/// Main screen with the 4-destination bottom bar (Beranda, Buat Claim, History, Profil).
 /// "Buat Claim" opens the claim wizard instead of switching tabs.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -57,7 +57,7 @@ class HomeShellState extends State<HomeShell> {
             ),
             _NavItem(
               icon: Icons.history,
-              label: 'Riwayat',
+              label: 'History',
               selected: _index == 1,
               onTap: () => selectTab(1),
             ),
