@@ -6,7 +6,9 @@ import '../data/models.dart';
 /// Editable form state for the 3 input steps of "Buat Pengajuan Claim".
 /// Created fresh for a new claim, or from an existing claim for a Revise.
 class ClaimDraft {
-  ClaimDraft() : vehicle = vehicles.first, incidentAt = DateTime.now();
+  ClaimDraft({Vehicle? vehicle})
+    : vehicle = vehicle ?? vehicles.first,
+      incidentAt = DateTime.now();
 
   ClaimDraft.fromClaim(Claim claim)
     : editingNumber = claim.number,

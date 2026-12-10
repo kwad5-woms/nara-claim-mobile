@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../state/session.dart';
+import '../../state/account.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 import '../home_shell.dart';
@@ -61,7 +61,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     // Prototype: any valid input logs in with the mock account.
-    ref.read(loginIdProvider.notifier).set(_id.text.trim());
+    ref.read(profileProvider.notifier).signIn(_id.text.trim());
     Navigator.of(context)
         .pushReplacement(MaterialPageRoute(builder: (_) => const HomeShell()));
   }

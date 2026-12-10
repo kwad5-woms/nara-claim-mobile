@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/mock_data.dart';
 import '../data/models.dart';
+import '../state/account.dart';
 import '../state/claims.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
@@ -39,7 +39,10 @@ class BerandaScreen extends ConsumerWidget {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
             children: [
-              _WelcomeCard(onCreate: shell.openClaimForm),
+              _WelcomeCard(
+                firstName: ref.watch(profileProvider).firstName,
+                onCreate: shell.openClaimForm,
+              ),
               const SizedBox(height: 15),
               const Overline('Ringkasan klaim'),
               const SizedBox(height: 8),
@@ -118,7 +121,8 @@ class BerandaScreen extends ConsumerWidget {
 }
 
 class _WelcomeCard extends StatelessWidget {
-  const _WelcomeCard({required this.onCreate});
+  const _WelcomeCard({required this.firstName, required this.onCreate});
+  final String firstName;
   final VoidCallback onCreate;
 
   @override
@@ -140,7 +144,7 @@ class _WelcomeCard extends StatelessWidget {
                   const Overline('Selamat datang', color: AppColors.darkAccent),
                   const SizedBox(height: 3),
                   Text(
-                    'Halo, ${currentUser.firstName}!',
+                    'Halo, $firstName!',
                     style: const TextStyle(
                       fontSize: 27,
                       fontWeight: FontWeight.w700,
