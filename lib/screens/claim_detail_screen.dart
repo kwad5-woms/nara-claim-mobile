@@ -238,7 +238,7 @@ class _DetailCard extends StatelessWidget {
         '${claim.incidentType}${claim.thirdParty ? ' · Pihak Ketiga' : ''}',
       ),
       ('Lokasi', claim.address),
-      ('Bengkel', '${claim.workshop.name}, ${claim.region}'),
+      ('Bengkel', claim.workshop.name),
       ('Panel Rusak', {for (final d in claim.damages) d.area}.join(', ')),
     ];
     return AppCard(

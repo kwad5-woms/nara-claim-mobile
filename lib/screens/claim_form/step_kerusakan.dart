@@ -85,7 +85,7 @@ class StepKerusakan extends StatelessWidget {
     final current = d.damages.firstWhere((x) => x.id == item.id);
     final photo = Attachment(
       name:
-          'Foto ${current.photos.length + 1} · ${current.part} ${current.area}.jpg',
+          'Foto ${(current.photos.length + 1).toString().padLeft(2, '0')} · ${current.part} ${current.area.toLowerCase()}.jpg',
       path: shot.path,
       sizeBytes: size,
     );
@@ -172,7 +172,7 @@ class StepKerusakan extends StatelessWidget {
                 value: d.workshop,
                 hint: d.region == null
                     ? 'Pilih wilayah terlebih dahulu'
-                    : 'Pilih bengkel',
+                    : 'Pilih bengkel tujuan',
                 items: d.region == null
                     ? const []
                     : workshopsByRegion[d.region]!,
@@ -185,6 +185,14 @@ class StepKerusakan extends StatelessWidget {
                   onChanged();
                 },
               ),
+              if (d.region == null)
+                const Padding(
+                  padding: EdgeInsets.only(top: 6),
+                  child: Text(
+                    'Pilih wilayah terlebih dahulu untuk melihat bengkel yang tersedia.',
+                    style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+                  ),
+                ),
               if (d.workshop case final w?) ...[
                 const SizedBox(height: 10),
                 Container(
@@ -308,7 +316,7 @@ class _AreaSection extends StatelessWidget {
             TextButton.icon(
               onPressed: onAddPart,
               icon: const Icon(Icons.add, size: 16),
-              label: const Text('Tambah Bagian'),
+              label: const Text('Tambah Komponen'),
               style: TextButton.styleFrom(
                 backgroundColor: AppColors.text,
                 foregroundColor: Colors.white,
@@ -339,7 +347,7 @@ class _AreaSection extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        'Bagian ${i + 1}',
+                        '${item.part} ${area.toLowerCase()}',
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
@@ -350,7 +358,7 @@ class _AreaSection extends StatelessWidget {
                     if (i > 0)
                       IconButton(
                         visualDensity: VisualDensity.compact,
-                        tooltip: 'Hapus bagian',
+                        tooltip: 'Hapus komponen',
                         icon: const Icon(
                           Icons.delete_outline,
                           size: 20,

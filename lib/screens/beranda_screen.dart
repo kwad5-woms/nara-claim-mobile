@@ -52,7 +52,7 @@ class BerandaScreen extends ConsumerWidget {
               const SizedBox(height: 15),
               const Overline('Ringkasan klaim'),
               const SizedBox(height: 8),
-              // Meeting revision: 4 boxes — Total Claim, In Progress, Close, Revise.
+              // Meeting revision: 4 boxes — Total, Dalam Proses, Selesai, Revisi.
               Row(
                 children: [
                   _SummaryTile(
@@ -64,7 +64,7 @@ class BerandaScreen extends ConsumerWidget {
                   _SummaryTile(
                     icon: Icons.schedule,
                     value: two(count(ClaimStatus.inProgress)),
-                    label: 'In Progress',
+                    label: ClaimStatus.inProgress.label,
                     highlighted: true,
                   ),
                 ],
@@ -75,13 +75,13 @@ class BerandaScreen extends ConsumerWidget {
                   _SummaryTile(
                     icon: Icons.check_circle_outline,
                     value: two(count(ClaimStatus.close)),
-                    label: 'Close',
+                    label: ClaimStatus.close.label,
                   ),
                   const SizedBox(width: 8),
                   _SummaryTile(
                     icon: Icons.edit_note,
                     value: two(count(ClaimStatus.revise)),
-                    label: 'Revise',
+                    label: ClaimStatus.revise.label,
                   ),
                 ],
               ),

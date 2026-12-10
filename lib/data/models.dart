@@ -1,10 +1,10 @@
-/// Status of a claim as the customer sees it (meeting revision 10 Dec 2026:
-/// "Dalam Proses" → In Progress, "Selesai" → Close, plus Revise).
+/// Status of a claim as the customer sees it. Labels follow the Figma copy for
+/// now; the 10 Dec 2026 meeting asked for In Progress / Close / Revise.
 enum ClaimStatus {
-  inProgress('In Progress'),
-  revise('Revise'),
-  close('Close'),
-  rejected('Rejected');
+  inProgress('Dalam Proses'),
+  revise('Revisi'),
+  close('Selesai'),
+  rejected('Ditolak');
 
   const ClaimStatus(this.label);
   final String label;

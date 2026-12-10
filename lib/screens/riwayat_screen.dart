@@ -27,7 +27,10 @@ class _RiwayatScreenState extends ConsumerState<RiwayatScreen> {
       final matchesQuery =
           q.isEmpty ||
           c.number.toLowerCase().contains(q) ||
-          c.vehicle.policyNumber.contains(q);
+          c.vehicle.plate
+              .toLowerCase()
+              .replaceAll(' ', '')
+              .contains(q.replaceAll(' ', ''));
       return matchesFilter && matchesQuery;
     }).toList();
 
@@ -79,7 +82,7 @@ class _RiwayatScreenState extends ConsumerState<RiwayatScreen> {
               TextField(
                 onChanged: (v) => setState(() => _query = v),
                 decoration: const InputDecoration(
-                  hintText: 'Cari nomor klaim atau nomor polis',
+                  hintText: 'Cari nomor klaim atau nomor polisi',
                   prefixIcon: Icon(Icons.search, size: 20),
                 ),
               ),

@@ -38,6 +38,14 @@ class AttachmentPreviewScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    const Text(
+                      'Periksa nama berkas dan keterbacaan dokumen.',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
                     AppCard(
                       child: Row(
                         children: [
@@ -69,6 +77,12 @@ class AttachmentPreviewScreen extends StatelessWidget {
                               fontSize: 12,
                               color: AppColors.textMuted,
                             ),
+                          ),
+                          const SizedBox(width: 6),
+                          const Pill(
+                            text: 'Berhasil',
+                            bg: AppColors.successSoft,
+                            fg: AppColors.success,
                           ),
                         ],
                       ),

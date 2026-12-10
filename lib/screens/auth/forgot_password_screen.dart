@@ -53,7 +53,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           ),
                           SizedBox(height: 4),
                           Text(
-                            'Masukkan email yang Anda daftarkan. Kami akan mengirim tautan untuk mengatur ulang password Anda.',
+                            'Masukkan email yang terdaftar. Kami akan mengirim tautan untuk mengatur ulang password Anda.',
                             style: TextStyle(
                               fontSize: 12,
                               color: AppColors.textMuted,

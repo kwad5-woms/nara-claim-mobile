@@ -50,7 +50,7 @@ class StepDokumen extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.fromLTRB(20, 16, 20, 8),
               child: Text(
-                'Pilih jenis dokumen',
+                'Jenis Dokumen',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
               ),
             ),
@@ -108,40 +108,15 @@ class StepDokumen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final error = dokumenError(draft);
-    final docs = [
-      for (final t in DocumentType.values)
-        if (draft.documents[t] case final f?) (t, f),
-    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionCard(
           icon: Icons.description_outlined,
-          title: 'Dokumen Pendukung',
+          title: 'Unggah Dokumen',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (docs.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 10),
-                  child: Text(
-                    'Belum ada dokumen diunggah.',
-                    style: TextStyle(fontSize: 12, color: AppColors.textMuted),
-                  ),
-                ),
-              for (final (type, file) in docs) ...[
-                _DocumentRow(
-                  type: type,
-                  file: file,
-                  onView: () =>
-                      openAttachment(context, 'Pratinjau ${type.label}', file),
-                  onDelete: () {
-                    draft.documents.remove(type);
-                    onChanged();
-                  },
-                ),
-                const Divider(height: 20, color: AppColors.border),
-              ],
               if (_remaining.isNotEmpty)
                 OutlinedButton.icon(
                   onPressed: () => _add(context),
@@ -165,6 +140,42 @@ class StepDokumen extends StatelessWidget {
                 'JPG, PNG, atau PDF · Maksimal 5 MB per file.',
                 style: TextStyle(fontSize: 11, color: AppColors.textMuted),
               ),
+              for (final type in DocumentType.values) ...[
+                const Divider(height: 24, color: AppColors.border),
+                if (draft.documents[type] case final file?)
+                  _DocumentRow(
+                    type: type,
+                    file: file,
+                    onView: () => openAttachment(
+                      context,
+                      'Pratinjau ${type.label}',
+                      file,
+                    ),
+                    onDelete: () {
+                      draft.documents.remove(type);
+                      onChanged();
+                    },
+                  )
+                else ...[
+                  Text(
+                    _typeTitle(type),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Belum diunggah',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: showErrors && type.required
+                          ? AppColors.error
+                          : AppColors.textMuted,
+                    ),
+                  ),
+                ],
+              ],
             ],
           ),
         ),
@@ -240,7 +251,7 @@ class _DocumentRow extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        type.required ? '${type.label} *' : '${type.label} (opsional)',
+        _typeTitle(type),
         style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
       ),
       const SizedBox(height: 8),
@@ -310,3 +321,6 @@ class _DocumentRow extends StatelessWidget {
     ],
   );
 }
+
+String _typeTitle(DocumentType t) =>
+    t.required ? '${t.label} *' : '${t.label} (opsional)';
