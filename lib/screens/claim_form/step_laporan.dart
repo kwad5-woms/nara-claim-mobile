@@ -2,11 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/mock_data.dart';
-import '../../data/models.dart';
 import '../../state/account.dart';
 import '../../state/claims.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/vehicle_picker.dart';
 import 'location_picker_screen.dart';
 
 /// Field → error message for step 1. Empty map means valid.
@@ -97,39 +97,10 @@ class _StepLaporanState extends ConsumerState<StepLaporan> {
   }
 
   Future<void> _pickVehicle() async {
-    final picked = await showModalBottomSheet<Vehicle>(
-      context: context,
-      backgroundColor: AppColors.surface,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Padding(
-              padding: EdgeInsets.all(16),
-              child: Text(
-                'Pilih kendaraan',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-              ),
-            ),
-            for (final v in ref.read(vehiclesProvider))
-              ListTile(
-                leading: const Icon(
-                  Icons.directions_car_outlined,
-                  color: AppColors.accent,
-                ),
-                title: Text(
-                  v.name,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                subtitle: Text('${v.plate}  ·  Polis ${v.policyLabel}'),
-                trailing: v.id == d.vehicle.id
-                    ? const Icon(Icons.check, color: AppColors.accent)
-                    : null,
-                onTap: () => Navigator.of(context).pop(v),
-              ),
-          ],
-        ),
-      ),
+    final picked = await showVehiclePicker(
+      context,
+      vehicles: ref.read(vehiclesProvider),
+      selectedId: d.vehicle.id,
     );
     if (picked == null) return;
     d.vehicle = picked;
@@ -144,67 +115,7 @@ class _StepLaporanState extends ConsumerState<StepLaporan> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppCard(
-          padding: const EdgeInsets.all(10),
-          radius: 13,
-          child: InkWell(
-            onTap: _pickVehicle,
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: AppColors.soft,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(
-                    Icons.directions_car_outlined,
-                    size: 20,
-                    color: AppColors.accent,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Overline('Kendaraan terdaftar'),
-                      const SizedBox(height: 2),
-                      Text(
-                        d.vehicle.name,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        '${d.vehicle.plate}  ·  Polis ${d.vehicle.policyLabel}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.textMuted,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Text(
-                  'Ubah',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.accent,
-                  ),
-                ),
-                const Icon(
-                  Icons.keyboard_arrow_down,
-                  size: 16,
-                  color: AppColors.accent,
-                ),
-              ],
-            ),
-          ),
-        ),
+        VehicleSelectCard(vehicle: d.vehicle, onTap: _pickVehicle),
         const SizedBox(height: 11),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -25,6 +25,25 @@ final vehiclesProvider = NotifierProvider<VehiclesNotifier, List<Vehicle>>(
   VehiclesNotifier.new,
 );
 
+/// Vehicle chosen on Profil; the default vehicle of a new claim.
+final selectedVehicleProvider = Provider<Vehicle>((ref) {
+  final list = ref.watch(vehiclesProvider);
+  final id = ref.watch(selectedVehicleIdProvider);
+  return list.firstWhere((v) => v.id == id, orElse: () => list.first);
+});
+
+final selectedVehicleIdProvider =
+    NotifierProvider<SelectedVehicleIdNotifier, String>(
+      SelectedVehicleIdNotifier.new,
+    );
+
+class SelectedVehicleIdNotifier extends Notifier<String> {
+  @override
+  String build() => vehicles.first.id;
+
+  void select(String id) => state = id;
+}
+
 class VehiclesNotifier extends Notifier<List<Vehicle>> {
   @override
   List<Vehicle> build() => vehicles;

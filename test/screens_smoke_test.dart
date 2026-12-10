@@ -77,9 +77,19 @@ void main() {
     expect(find.text('aditya@email.com'), findsOneWidget);
     expect(find.text('Aditya Pratama'), findsOneWidget);
 
-    // New claim: empty form shows validation errors.
+    // Profil: switch the registered vehicle via the "Pilih kendaraan" sheet.
+    expect(find.text('Toyota Avanza'), findsOneWidget);
+    await tapText(tester, 'Ubah');
+    expect(find.text('Pilih kendaraan'), findsOneWidget);
+    await tapText(tester, 'Honda Brio');
+    expect(find.text('Pilih kendaraan'), findsNothing);
+    expect(find.text('Honda Brio'), findsOneWidget);
+    expect(find.text('Detail Kendaraan'), findsNothing);
+
+    // New claim defaults to that vehicle; empty form shows validation errors.
     await tapText(tester, 'Buat Claim');
     expect(find.text('Laporan kejadian'), findsOneWidget);
+    expect(find.text('Honda Brio'), findsOneWidget);
     await tapText(tester, 'Selanjutnya');
     expect(find.text('Kronologi kejadian wajib diisi.'), findsOneWidget);
   });
