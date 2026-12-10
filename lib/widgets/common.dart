@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -442,7 +444,7 @@ class Pill extends StatelessWidget {
   );
 }
 
-/// Claim summary card used on Beranda and Riwayat.
+/// Claim summary card used on Beranda and History.
 class ClaimCard extends StatelessWidget {
   const ClaimCard({super.key, required this.claim, required this.onTap});
   final Claim claim;
@@ -531,7 +533,7 @@ class ClaimCard extends StatelessWidget {
   );
 }
 
-/// Four-step progress indicator of the claim wizard. [current] is 0-based.
+/// Three-step progress indicator of the claim wizard. [current] is 0-based.
 class ClaimStepper extends StatelessWidget {
   const ClaimStepper({super.key, required this.current});
   final int current;
@@ -540,7 +542,6 @@ class ClaimStepper extends StatelessWidget {
     'Laporan\nKejadian',
     'Informasi\nKerusakan',
     'Unggah\nDokumen',
-    'Status\nClaim',
   ];
 
   @override
@@ -619,6 +620,104 @@ class BottomActionBar extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(20, 10, 20, 8),
     child: SafeArea(top: false, child: child),
   );
+}
+
+/// Success notice pinned to the top-right corner of the screen. Disappears
+/// after a few seconds; tapping it runs [onTap] (e.g. open the claim detail).
+void showTopNotice(
+  OverlayState overlay, {
+  required String title,
+  required String message,
+  VoidCallback? onTap,
+}) {
+  late final OverlayEntry entry;
+  Timer? timer;
+  void close() {
+    timer?.cancel();
+    if (entry.mounted) entry.remove();
+  }
+
+  entry = OverlayEntry(
+    builder: (context) => Positioned(
+      top: MediaQuery.paddingOf(context).top + 8,
+      right: 12,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 250),
+        builder: (_, t, child) => Opacity(
+          opacity: t,
+          child: Transform.translate(
+            offset: Offset(0, -12 * (1 - t)),
+            child: child,
+          ),
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: GestureDetector(
+            onTap: () {
+              close();
+              onTap?.call();
+            },
+            child: Container(
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * 0.8,
+              ),
+              padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.border),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x22000000),
+                    blurRadius: 16,
+                    offset: Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    Icons.check_circle,
+                    color: AppColors.success,
+                    size: 22,
+                  ),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: _bold,
+                            color: AppColors.text,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          message,
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textMuted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  overlay.insert(entry);
+  timer = Timer(const Duration(seconds: 5), close);
 }
 
 void showSnack(BuildContext context, String message) {

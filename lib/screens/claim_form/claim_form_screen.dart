@@ -66,10 +66,16 @@ class _ClaimFormScreenState extends ConsumerState<ClaimFormScreen> {
     }
     final number = ref.read(claimsProvider.notifier).submit(_draft);
     final nav = Navigator.of(context);
+    final resubmitted = widget.editing != null;
     nav.popUntil((r) => r.isFirst);
-    nav.push(
-      MaterialPageRoute(
-        builder: (_) => ClaimDetailScreen(number: number, justSubmitted: true),
+    showTopNotice(
+      nav.overlay!,
+      title: resubmitted
+          ? 'Klaim berhasil dikirim ulang'
+          : 'Klaim berhasil dikirim',
+      message: '$number · Ketuk untuk lihat progres',
+      onTap: () => nav.push(
+        MaterialPageRoute(builder: (_) => ClaimDetailScreen(number: number)),
       ),
     );
   }
