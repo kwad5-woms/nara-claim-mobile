@@ -34,15 +34,79 @@ enum DocumentType {
   final bool required;
 }
 
+enum Ownership {
+  pribadi('Pribadi'),
+  keluarga('Keluarga'),
+  perusahaan('Perusahaan');
+
+  const Ownership(this.label);
+  final String label;
+}
+
 class Vehicle {
   const Vehicle({
+    required this.id,
     required this.name,
     required this.plate,
-    required this.policyNumber,
+    required this.year,
+    required this.color,
+    required this.ownership,
+    this.policyNumber,
+    this.chassisNumber,
+    this.engineNumber,
   });
+  final String id;
+
+  /// Merek dan model, e.g. "Toyota Avanza".
   final String name;
   final String plate;
-  final String policyNumber;
+  final int year;
+  final String color;
+  final Ownership ownership;
+
+  /// Set by the insurer; empty for a vehicle the customer just added.
+  final String? policyNumber;
+  final String? chassisNumber;
+  final String? engineNumber;
+
+  String get policyLabel => policyNumber ?? '-';
+}
+
+class UserProfile {
+  const UserProfile({
+    required this.name,
+    required this.phone,
+    required this.email,
+    required this.nik,
+    required this.address,
+    required this.province,
+    required this.city,
+    required this.district,
+    required this.postalCode,
+  });
+  final String name;
+  final String phone;
+  final String email;
+  final String nik;
+  final String address;
+  final String province;
+  final String city;
+  final String district;
+  final String postalCode;
+
+  String get firstName => name.trim().split(RegExp(r'\s+')).first;
+
+  UserProfile copyWith({String? phone, String? email}) => UserProfile(
+    name: name,
+    phone: phone ?? this.phone,
+    email: email ?? this.email,
+    nik: nik,
+    address: address,
+    province: province,
+    city: city,
+    district: district,
+    postalCode: postalCode,
+  );
 }
 
 class Workshop {

@@ -57,17 +57,35 @@ const workshopsByRegion = <String, List<Workshop>>{
 
 const vehicles = [
   Vehicle(
+    id: 'v1',
     name: 'Toyota Avanza',
     plate: 'B 1234 KZ',
+    year: 2022,
+    color: 'Hitam',
+    ownership: Ownership.pribadi,
     policyNumber: '1234567890',
   ),
-  Vehicle(name: 'Honda Brio', plate: 'B 5678 XY', policyNumber: '9876543210'),
+  Vehicle(
+    id: 'v2',
+    name: 'Honda Brio',
+    plate: 'B 5678 XY',
+    year: 2021,
+    color: 'Putih',
+    ownership: Ownership.keluarga,
+    policyNumber: '9876543210',
+  ),
 ];
 
-const currentUser = (
+const currentUser = UserProfile(
   name: 'Aditya Pratama',
-  firstName: 'Aditya',
+  phone: '081234567890',
   email: 'aditya.pratama@email.com',
+  nik: '3674012304900001',
+  address: 'Jl. Pahlawan Seribu No. 12, RT 03/RW 05',
+  province: 'Banten',
+  city: 'Tangerang Selatan',
+  district: 'Serpong',
+  postalCode: '15310',
 );
 
 List<Claim> seedClaims() {

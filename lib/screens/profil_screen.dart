@@ -1,24 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/mock_data.dart';
-import '../state/session.dart';
+import '../state/account.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'auth/login_screen.dart';
+import 'profile/informasi_pribadi_screen.dart';
+import 'profile/vehicle_detail_screen.dart';
 
 class ProfilScreen extends ConsumerWidget {
   const ProfilScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final loginId = ref.watch(loginIdProvider);
-    final vehicle = vehicles.first;
+    final profile = ref.watch(profileProvider);
+    final vehicle = ref.watch(vehiclesProvider).first;
     void comingSoon() =>
         showSnack(context, 'Fitur ini belum tersedia di prototype.');
+    void open(Widget screen) =>
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
 
-    Widget tile(IconData icon, String label) => InkWell(
-      onTap: comingSoon,
+    Widget tile(IconData icon, String label, {VoidCallback? onTap}) => InkWell(
+      onTap: onTap ?? comingSoon,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
@@ -74,7 +77,7 @@ class ProfilScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            currentUser.name,
+                            profile.name,
                             style: const TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.w700,
@@ -82,7 +85,7 @@ class ProfilScreen extends ConsumerWidget {
                             ),
                           ),
                           Text(
-                            loginId,
+                            profile.email,
                             style: const TextStyle(
                               fontSize: 13,
                               color: AppColors.darkText,
@@ -102,7 +105,7 @@ class ProfilScreen extends ConsumerWidget {
                     const Overline('Kendaraan terdaftar'),
                     const SizedBox(height: 8),
                     InkWell(
-                      onTap: comingSoon,
+                      onTap: () => open(VehicleDetailScreen(id: vehicle.id)),
                       child: Row(
                         children: [
                           const _IconBox(
@@ -122,7 +125,7 @@ class ProfilScreen extends ConsumerWidget {
                                   ),
                                 ),
                                 Text(
-                                  '${vehicle.plate}  ·  Polis ${vehicle.policyNumber}',
+                                  '${vehicle.plate}  ·  Polis ${vehicle.policyLabel}',
                                   style: const TextStyle(
                                     fontSize: 12,
                                     color: AppColors.textMuted,
@@ -148,7 +151,11 @@ class ProfilScreen extends ConsumerWidget {
                   children: [
                     const Overline('Pengaturan'),
                     const SizedBox(height: 4),
-                    tile(Icons.person_outline, 'Informasi pribadi'),
+                    tile(
+                      Icons.person_outline,
+                      'Informasi pribadi',
+                      onTap: () => open(const InformasiPribadiScreen()),
+                    ),
                     const Divider(height: 1, color: AppColors.border),
                     tile(Icons.verified_user_outlined, 'Keamanan akun'),
                     const Divider(height: 1, color: AppColors.border),

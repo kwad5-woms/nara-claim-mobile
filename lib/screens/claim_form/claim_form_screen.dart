@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models.dart';
+import '../../state/account.dart';
 import '../../state/claims.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
@@ -23,7 +24,7 @@ class ClaimFormScreen extends ConsumerStatefulWidget {
 
 class _ClaimFormScreenState extends ConsumerState<ClaimFormScreen> {
   late final ClaimDraft _draft = widget.editing == null
-      ? ClaimDraft()
+      ? ClaimDraft(vehicle: ref.read(vehiclesProvider).first)
       : ClaimDraft.fromClaim(widget.editing!);
   final _scroll = ScrollController();
   int _step = 0;

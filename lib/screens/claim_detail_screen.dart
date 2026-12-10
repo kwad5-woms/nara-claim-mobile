@@ -209,7 +209,7 @@ class _DetailCard extends StatelessWidget {
       ('No. Claim', claim.number),
       ('Kendaraan', claim.vehicle.name),
       ('No. Polisi', claim.vehicle.plate),
-      ('No. Polis', claim.vehicle.policyNumber),
+      ('No. Polis', claim.vehicle.policyLabel),
       ('Tanggal', dateTimeFmt.format(claim.incidentAt)),
       (
         'Kejadian',

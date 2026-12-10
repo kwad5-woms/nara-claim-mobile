@@ -283,6 +283,56 @@ class FieldLabel extends StatelessWidget {
   );
 }
 
+/// Label + text input, used by the Informasi Pribadi and vehicle forms.
+class LabeledTextField extends StatelessWidget {
+  const LabeledTextField({
+    super.key,
+    required this.label,
+    required this.controller,
+    this.hint,
+    this.required = false,
+    this.keyboardType,
+    this.maxLines = 1,
+    this.maxLength,
+    this.textCapitalization = TextCapitalization.none,
+    this.validator,
+  });
+  final String label;
+  final TextEditingController controller;
+  final String? hint;
+  final bool required;
+  final TextInputType? keyboardType;
+  final int maxLines;
+  final int? maxLength;
+  final TextCapitalization textCapitalization;
+  final String? Function(String value)? validator;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        FieldLabel(label, required: required),
+        TextFormField(
+          controller: controller,
+          keyboardType: keyboardType,
+          maxLines: maxLines,
+          maxLength: maxLength,
+          textCapitalization: textCapitalization,
+          style: const TextStyle(fontSize: 13),
+          decoration: InputDecoration(hintText: hint, counterText: ''),
+          validator: (v) {
+            final value = (v ?? '').trim();
+            if (value.isEmpty) return required ? '$label wajib diisi.' : null;
+            return validator?.call(value);
+          },
+        ),
+      ],
+    ),
+  );
+}
+
 class ErrorText extends StatelessWidget {
   const ErrorText(this.text, {super.key});
   final String? text;
